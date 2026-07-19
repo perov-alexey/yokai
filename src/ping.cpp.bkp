@@ -1,0 +1,15 @@
+#include <Arduino.h>
+
+const int LED_PIN = 19;
+
+void setup() {
+  Serial.begin(115200);  
+
+  pinMode(LED_PIN, OUTPUT);
+
+  digitalWrite(LED_PIN, HIGH);
+}
+
+void loop() {
+  delay(15);
+} 

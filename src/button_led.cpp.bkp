@@ -1,0 +1,50 @@
+#include <Arduino.h>
+
+const int BUTTON_PIN = 0;
+const int LED_PIN = 3;
+const int DEBOUNCE_DELAY = 20;
+
+enum State {
+  PRESSED,
+  NOT_PRESSED
+};
+
+State state = NOT_PRESSED;
+unsigned long changeStateTime = 0;
+
+
+void processButton(unsigned long now, unsigned long timePassedSinceStateChange) {
+  if (timePassedSinceStateChange > DEBOUNCE_DELAY) {
+    switch (state) {
+      case PRESSED:
+        if (digitalRead(BUTTON_PIN) == 1) {
+          state = NOT_PRESSED;
+          //Serial.println("UNPRESSED!");
+          digitalWrite(LED_PIN, LOW);
+          changeStateTime = now;
+        }
+        break;
+      case NOT_PRESSED:
+        if (digitalRead(BUTTON_PIN) == 0) {
+          state = PRESSED;
+          //Serial.println("PRESSED!");
+          digitalWrite(LED_PIN, HIGH);
+          changeStateTime = now;
+        }
+        break;
+    }
+  }
+}
+
+void setup() {
+  Serial.begin(115200);  
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+  unsigned long now = millis();
+  unsigned long timePassedSinceStateChange = now - changeStateTime;
+
+  processButton(now, timePassedSinceStateChange);
+} 
