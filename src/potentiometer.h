@@ -11,4 +11,4 @@ void potentiometerInit();
 
 int potentiometerReadRaw(Potentiometer pot);
 
-float potentiometerReadPercent(Potentiometer pot);
+float potentiometerRead(Potentiometer pot);

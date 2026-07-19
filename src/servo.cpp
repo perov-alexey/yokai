@@ -3,8 +3,8 @@
 #include "config.h"
 #include "utils.h"
 
-static float s_minPosition = 0.0;
-static float s_maxPosition = 1.0;
+static float s_minAbsolutePosition = 0.0;
+static float s_maxAbsolutePosition = 1.0;
 
 void servoInit() {
     int actualFrequency = ledcSetup(SERVO_PWM_CHANNEL, SERVO_PWM_FREQUENCY, SERVO_PWM_RESOLUTION);
@@ -13,12 +13,15 @@ void servoInit() {
     //ledcWrite(SERVO_PWM_CHANNEL, angleToDuty(0));
 }
 
-void servoSetLimits(float minPosition, float maxPosition) {
-    s_minPosition = clampf(minPosition, 0.0, 1.0);
-    s_maxPosition = clampf(maxPosition, s_minPosition, 1.0);
+void servoSetLimits(float minAbsolutePosition, float maxAbsolutePosition) {
+    s_minAbsolutePosition = clampf(minAbsolutePosition, 0.0, 1.0);
+    s_maxAbsolutePosition = clampf(maxAbsolutePosition, s_minAbsolutePosition, 1.0);
 }
 
-void servoSetPosition(float positionMs) {
-    Serial.printf("New position for servo: %.2f\n", positionMs);
-    ledcWrite(SERVO_PWM_CHANNEL, positionMs);
+void servoSetPosition(float position) {
+    //Serial.printf("New position for servo: %i\n", duty);
+    position = clampf(position, 0.0, 1.0);
+    float absolutePosition = mapf(position, 0.0, 1.0, s_minAbsolutePosition, s_maxAbsolutePosition);
+    int targetPulseWidth = mapf(absolutePosition, 0.0, 1.0, SERVO_MIN_PULSE_WIDTH, SERVO_MAX_PULSE_WIDTH); 
+    ledcWrite(SERVO_PWM_CHANNEL, targetPulseWidth);
 }

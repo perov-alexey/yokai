@@ -2,6 +2,9 @@
 
 // ---------------- GPIO ----------------
 constexpr int SERVO_PIN = 19;
+constexpr int POT_MIN_PIN = 4;
+constexpr int POT_POSITION_PIN = 5;
+constexpr int POT_MAX_PIN = 6;
 
 // ---------------- PWM ----------------
 constexpr int SERVO_PWM_CHANNEL = 0;
@@ -9,5 +12,5 @@ constexpr int SERVO_PWM_FREQUENCY = 50;
 constexpr int SERVO_PWM_RESOLUTION = 12;
 
 // ---------------- SERVO ----------------
-constexpr float SERVO_MIN_MS = 0.5;
-constexpr float SERVO_MAX_MS = 2.4;
+constexpr float SERVO_MIN_PULSE_WIDTH = 102;
+constexpr float SERVO_MAX_PULSE_WIDTH = 516;

@@ -2,8 +2,9 @@
 
 void servoInit();
 
-void servoSetLimits(int minPosition, int maxPosition);
+void servoSetLimits(float minAbsolutePosition, float maxAbsolutePosition);
 
+// position is value between 0.0 and 1.0
 void servoSetPosition(float position);
 
 int servoGetCurrentAngle();
