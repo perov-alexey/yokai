@@ -5,6 +5,7 @@
 #include "animation.h"
 #include "calibration.h"
 #include "debug.h"
+#include "button.h"
 
 void setup() {
   Serial.begin(115200);  
@@ -12,17 +13,19 @@ void setup() {
   servoInit();
   potentiometerInit();
   debugInit();
+  buttonInit();
 }
 
 void loop() {
-  calibrationUpdate();
   debugSwitchUpdate();
 
   if (getCurrentMode() == MODE_NORMAL) {
+    buttonUpdate();
     animationUpdate();
   } else {
+    calibrationUpdate();
     debugUpdate();
   }
   
-  delay(100);
+  delay(5);
 } 

@@ -6,6 +6,7 @@ constexpr int POT_MIN_PIN = 4;
 constexpr int POT_POSITION_PIN = 5;
 constexpr int POT_MAX_PIN = 6;
 constexpr int MODE_SWITCH_PIN = 12;
+constexpr int BUTTON_PIN = 11;
 
 // ---------------- PWM ----------------
 constexpr int SERVO_PWM_CHANNEL = 0;
