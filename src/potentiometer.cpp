@@ -8,13 +8,13 @@ constexpr int POT_MIN_VALUE = 0;
 constexpr int POT_MAX_VALUE = 4095;
 
 void potentiometerInit() {
-    pinMode(POT_MIN_PIN, INPUT);
-    pinMode(POT_MAX_PIN, INPUT);
-    pinMode(POT_POSITION_PIN, INPUT);
-    float minPotValue = potentiometerRead(POT_MIN);
-    float maxPotValue = potentiometerRead(POT_MAX);
+    // pinMode(POT_MIN_PIN, INPUT);
+    // pinMode(POT_MAX_PIN, INPUT);
+    // pinMode(POT_POSITION_PIN, INPUT);
+    // float minPotValue = potentiometerRead(POT_MIN);
+    // float maxPotValue = potentiometerRead(POT_MAX);
 
-    servoSetLimits(minPotValue, maxPotValue);
+    // servoSetLimits(minPotValue, maxPotValue);
 }
 
 int getPinByPotentiometer(Potentiometer pot) {
