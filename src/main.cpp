@@ -4,17 +4,25 @@
 #include "utils.h"
 #include "animation.h"
 #include "calibration.h"
+#include "debug.h"
 
 void setup() {
   Serial.begin(115200);  
 
   servoInit();
   potentiometerInit();
+  debugInit();
 }
 
 void loop() {
-  animationUpdate();
   calibrationUpdate();
+  debugSwitchUpdate();
 
-  delay(15);
+  if (getCurrentMode() == MODE_NORMAL) {
+    animationUpdate();
+  } else {
+    debugUpdate();
+  }
+  
+  delay(100);
 } 
