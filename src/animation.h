@@ -7,7 +7,6 @@ struct Keyframe {
 
 const Keyframe waveAnimation[] = {
     {1.0f, 200},
-    {1.0f, 200},
     {0.0f, 200},
     {1.0f, 200},
     {0.0f, 200},
@@ -21,8 +20,6 @@ const Keyframe waveAnimation[] = {
     {1.0f, 200},
     {0.0f, 200},
     {1.0f, 200},
-    {1.0f, 200},
-    {0.0f, 200},
     {1.0f, 200},
     {0.0f, 200},
     {1.0f, 200},

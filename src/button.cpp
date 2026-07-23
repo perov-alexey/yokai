@@ -2,6 +2,8 @@
 #include "button.h"
 #include "config.h"
 #include "animation.h"
+#include "wav.h"
+#include "pcm1644m.h"
 
 enum State {
   PRESSED,
@@ -28,6 +30,7 @@ void buttonUpdate() {
                 state = PRESSED;
 
                 animationPlayWave();
+                wavPlay(pcm1644m_wav, pcm1644m_wav_len);
             }
             break;
     }
