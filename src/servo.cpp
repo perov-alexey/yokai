@@ -17,7 +17,7 @@ void servoSetPosition(float position) {
     s_position = position;
     float absolutePosition = mapf(position, 0.0, 1.0, s_minAbsolutePosition, s_maxAbsolutePosition);
     int targetPulseWidth = mapf(absolutePosition, 0.0, 1.0, SERVO_MIN_PULSE_WIDTH, SERVO_MAX_PULSE_WIDTH); 
-    ledcWrite(SERVO_PWM_CHANNEL, targetPulseWidth);
+    ledcWrite(SERVO_PIN, targetPulseWidth);
 
     Serial.printf("[SERVO] Actual position set to: %.2f\n", position);
 }
@@ -43,9 +43,11 @@ void servoSetMaxLimit(float maxAbsolutePosition) {
 }
 
 void servoInit() {
-    int actualFrequency = ledcSetup(SERVO_PWM_CHANNEL, SERVO_PWM_FREQUENCY, SERVO_PWM_RESOLUTION);
-    Serial.printf("PWM for servo has been configured, frequency: %i\n", actualFrequency);
-    ledcAttachPin(SERVO_PIN, SERVO_PWM_CHANNEL);
+    bool success = ledcAttachChannel(SERVO_PIN, SERVO_PWM_FREQUENCY, SERVO_PWM_RESOLUTION, SERVO_PWM_CHANNEL);
+    
+    if (!success) {
+        Serial.println("Failed to configure servo PWM");
+    }
 
     preferences.begin("servo", true);
     float servoInitialMinLimit = preferences.getFloat("servoMinLimit", 0.0);
