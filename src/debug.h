@@ -1,15 +1,13 @@
 #pragma once
 
-enum Mode
+enum DebugMode
 {
-    MODE_NORMAL,
-    MODE_DEBUG,
+    DEBUG_OFF,
+    DEBUG_MIN,
+    DEBUG_MAX,
+    DEBUG_POSITION
 };
 
 void debugInit();
 
-void debugUpdate();
-
-void debugSwitchUpdate();
-
-Mode getCurrentMode();
+DebugMode debugGetCurrentMode();

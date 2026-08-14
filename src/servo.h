@@ -2,7 +2,11 @@
 
 void servoInit();
 
-void servoSetLimits(float minAbsolutePosition, float maxAbsolutePosition);
-
-// position is value between 0.0 and 1.0
+// All values are between 0.0 and 1.0
+void servoSetMinLimit(float minAbsolutePosition);
+void servoSetMaxLimit(float maxAbsolutePosition);
 void servoSetPosition(float position);
+
+float servoGetMinLimit();
+float servoGetMaxLimit();
+float servoGetPosition();

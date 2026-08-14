@@ -2,33 +2,72 @@
 #include "debug.h"
 #include "config.h"
 #include "utils.h"
-#include "potentiometer.h"
 #include "servo.h"
+#include "irremote.h"
 
-static Mode s_currentMode;
+static DebugMode s_currentMode = DEBUG_OFF;
 
 static float s_lastPosition = 0;
 
-void debugInit() {
-    pinMode(MODE_SWITCH_PIN, INPUT_PULLUP);
+void updateMode() {
+    switch (s_currentMode) {
+        case DEBUG_OFF:
+            s_currentMode = DEBUG_MIN;
+            Serial.println("[DEBUG] Mode has been updated, new mode is DEBUG_MIN");
+            break;
 
-    debugSwitchUpdate();
-}
+        case DEBUG_MIN:
+            s_currentMode = DEBUG_MAX;
+            Serial.println("[DEBUG] Mode has been updated, new mode is DEBUG_MAX");
+            break;
 
-void debugUpdate() {
-    float posPotValue = round2(potentiometerRead(POT_POSITION));
+        case DEBUG_MAX:
+            s_currentMode = DEBUG_POSITION;
+            Serial.println("[DEBUG] Mode has been updated, new mode is DEBUG_POSITION");
+            break;
 
-    if (s_lastPosition != posPotValue) {
-        Serial.printf("[Debug] Position potentiometer value changed, old value = %.2f\t\tnew value =  %.2f\n", s_lastPosition, posPotValue);
-        servoSetPosition(posPotValue);
-        s_lastPosition = round2(posPotValue);
+        case DEBUG_POSITION:
+            s_currentMode = DEBUG_OFF;
+            Serial.println("[DEBUG] Mode has been updated, new mode is DEBUG_OFF");
+            break;
+        
+        default:
+            Serial.println("[DEBUG] Next mode nadler is missing");
+            break;
     }
 }
 
-void debugSwitchUpdate() {
-    s_currentMode = digitalRead(MODE_SWITCH_PIN) ? MODE_NORMAL : MODE_DEBUG;
+void changeValue(float delta) {
+    switch (s_currentMode) {
+        case DEBUG_MIN:
+            servoSetMinLimit(servoGetMinLimit() + delta);
+            break;
+        case DEBUG_MAX:
+            servoSetMaxLimit(servoGetMaxLimit() + delta);
+            break;
+        case DEBUG_POSITION:
+            servoSetPosition(servoGetPosition() + delta);
+            break;
+        default:
+            Serial.println("[DEBUG] No value change applied for current debug mode");
+            break;
+    }
 }
 
-Mode getCurrentMode() {
+void increaseValue() {
+    changeValue(0.01);
+}
+
+void decreaseValue() {
+    changeValue(-0.01);
+}
+
+void debugInit() {
+    irremoteOnTestButtonPress(updateMode);
+    irremoteOnPlusButtonPress(increaseValue);
+    irremoteOnMinusButtonPress(decreaseValue);
+}
+
+DebugMode debugGetCurrentMode() {
     return s_currentMode;
 }

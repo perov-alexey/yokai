@@ -91,5 +91,5 @@ void audioUpdate() {
     
     i2s_write(I2S_NUM_0, buffer, count * sizeof(int16_t), &written, portMAX_DELAY);
 
-    Serial.printf("[AUDIO] %i bytes written via I2S...\n", written);
+    // Serial.printf("[AUDIO] %i bytes written via I2S...\n", written);
 }
