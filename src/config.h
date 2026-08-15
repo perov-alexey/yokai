@@ -2,10 +2,9 @@
 
 // ---------------- GPIO ----------------
 constexpr int SERVO_PIN = 19;
-constexpr int AUDIO_MCK_PIN  = 1;
-constexpr int AUDIO_WS_PIN  = 15;
-constexpr int AUDIO_DATA_PIN = 16;
-constexpr int AUDIO_BCK_PIN = 17;
+constexpr int AUDIO_WS_PIN  = 12;
+constexpr int AUDIO_DATA_PIN = 13;
+constexpr int AUDIO_BCK_PIN = 14;
 constexpr int IRREMOTE_PIN = 11;
 
 // ---------------- PWM ----------------
