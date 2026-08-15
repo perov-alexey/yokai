@@ -64,8 +64,8 @@ void decreaseValue() {
 
 void debugInit() {
     irremoteOnTestButtonPress(updateMode);
-    irremoteOnPlusButtonPress(increaseValue);
-    irremoteOnMinusButtonPress(decreaseValue);
+    irremoteOnNextButtonPress(increaseValue);
+    irremoteOnPreviousButtonPress(decreaseValue);
 }
 
 DebugMode debugGetCurrentMode() {

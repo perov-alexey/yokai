@@ -1,6 +1,8 @@
 #include <Arduino.h>
 #include "audio.h"
 #include "config.h"
+#include "irremote.h"
+#include "utils.h"
 
 #include "AudioFileSourceFS.h"
 #include "AudioGeneratorWAV.h"
@@ -8,10 +10,26 @@
 
 #include <SD_MMC.h>
 
-static bool s_isPlaying = false;
+constexpr float VOLUME_STEP = 0.1;
+static float s_volume = 0.1;
 
-AudioGeneratorWAV *wav;
-AudioOutputI2S *out;
+static AudioGeneratorWAV *wav;
+static AudioOutputI2S *out;
+
+static void changeVolume(float newValue) {
+    Serial.printf("[Audio] Command to change volume received, requested value is %f\n", newValue);
+    s_volume = clampf(newValue, 0.0, 1.0);
+    out->SetGain(s_volume);
+    Serial.printf("[Audio] Volume set, new value is %f\n", s_volume);
+}
+
+static void increaseVolume() {
+    changeVolume(s_volume + VOLUME_STEP);
+}
+
+static void decreaseVolume() {
+    changeVolume(s_volume - VOLUME_STEP);
+}
 
 void audioInit() {
     SD_MMC.setPins(SD_CLK, SD_CMD, SD_D0);
@@ -23,6 +41,9 @@ void audioInit() {
     out->SetOutputModeMono(true);
 
     wav = new AudioGeneratorWAV();
+
+    irremoteOnPlusButtonPress(increaseVolume);
+    irremoteOnMinusButtonPress(decreaseVolume);
 }
 
 void audioPlay(const char *filename) {

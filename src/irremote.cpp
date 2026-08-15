@@ -13,6 +13,8 @@ constexpr uint64_t TEST_BUTTON = 0x00FF22DDULL;
 constexpr uint64_t PLUS_BUTTON = 0x00FF02FDULL;
 constexpr uint64_t MINUS_BUTTON = 0x00FF9867ULL;
 constexpr uint64_t PLAY_BUTTON = 0x00FFA857ULL;
+constexpr uint64_t NEXT_BUTTON = 0x00FF906FULL;
+constexpr uint64_t PREVIOUS_BUTTON = 0x00FFE01FULL;
 
 constexpr uint64_t BUTTON_HOLD = 0xFFFFFFFFFFFFFFFFULL;
 
@@ -20,6 +22,8 @@ static std::function<void()> s_testButtonPressHandler;
 static std::function<void()> s_plusButtonPressHandler;
 static std::function<void()> s_minusButtonPressHandler;
 static std::function<void()> s_playButtonPressHandler;
+static std::function<void()> s_nextButtonPressHandler;
+static std::function<void()> s_previousButtonPressHandler;
 
 void irremoteInit() {
     irrecv.enableIRIn();
@@ -45,6 +49,14 @@ static void processSignal(uint64_t signal) {
 
         case PLAY_BUTTON:
             s_playButtonPressHandler();
+            break;
+
+        case NEXT_BUTTON:
+            s_nextButtonPressHandler();
+            break;
+
+        case PREVIOUS_BUTTON:
+            s_previousButtonPressHandler();
             break;
 
         default:
@@ -81,4 +93,12 @@ void irremoteOnMinusButtonPress(std::function<void()> handler) {
 
 void irremoteOnPlayButtonPress(std::function<void()> handler) {
     s_playButtonPressHandler = handler;
+}
+
+void irremoteOnNextButtonPress(std::function<void()> handler) {
+    s_nextButtonPressHandler = handler;
+}
+
+void irremoteOnPreviousButtonPress(std::function<void()> handler) {
+    s_previousButtonPressHandler = handler;
 }
