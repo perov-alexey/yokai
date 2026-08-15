@@ -2,6 +2,6 @@
 
 void audioInit();
 
-void audioPlay();
+void audioPlay(const char *filename);
 
 void audioUpdate();

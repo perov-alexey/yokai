@@ -6,6 +6,9 @@ constexpr int AUDIO_WS_PIN  = 12;
 constexpr int AUDIO_DATA_PIN = 13;
 constexpr int AUDIO_BCK_PIN = 14;
 constexpr int IRREMOTE_PIN = 11;
+constexpr int SD_CLK = 39;
+constexpr int SD_CMD = 38;
+constexpr int SD_D0  = 40;
 
 // ---------------- PWM ----------------
 constexpr int SERVO_PWM_CHANNEL = 0;
