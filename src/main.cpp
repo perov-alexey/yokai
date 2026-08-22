@@ -1,25 +1,33 @@
 #include <Arduino.h>
 #include "servo.h"
-#include "utils.h"
 #include "animation.h"
 #include "debug.h"
 #include "audio.h"
 #include "irremote.h"
 #include "yokai.h"
 
+Servo servo(SERVO_PIN);
+IRRemote irRemote(IRREMOTE_PIN);
+
+Animation animation(servo);
+Audio audio(AUDIO_BCK_PIN, AUDIO_WS_PIN, AUDIO_DATA_PIN, irRemote);
+Debug debug(irRemote, servo);
+
+Yokai yokai(animation, audio, irRemote);
+
 void setup() {
   Serial.begin(115200);  
-
-  irremoteInit();
-  servoInit();
-  debugInit();
-  audioInit();
-  yokaiInit();
+  
+  servo.init();
+  irRemote.init();
+  audio.init();
+  debug.init();
+  yokai.init();
 }
 
 void loop() {
-  irremoteUpdate();
-  animationUpdate();
-  audioUpdate();
+  irRemote.update();
+  animation.update();
+  audio.update();
   delay(5);
 } 

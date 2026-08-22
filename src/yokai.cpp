@@ -1,14 +1,15 @@
 #include "yokai.h"
-#include "animation.h"
-#include "audio.h"
-#include "irremote.h"
 
-void yokaiScare() {
-    animationPlayWave();
-    audioPlay("/test.wav");
+Yokai::Yokai(Animation& animation, Audio& audio, IRRemote& irRemote) : animation(animation), audio(audio), irRemote(irRemote) {
 }
 
-void yokaiInit() {
-    irremoteOnPlayButtonPress(yokaiScare);
+void Yokai::init() {
+    irRemote.onPlayButtonPress([this]() {
+        this->scare();
+    });
 }
 
+void Yokai::scare() {
+    animation.playWave();
+    audio.play("/test.wav");
+}

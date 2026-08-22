@@ -1,5 +1,8 @@
 #pragma once
 
+#include "irremote.h"
+#include "servo.h"
+
 enum DebugMode
 {
     DEBUG_OFF,
@@ -8,6 +11,22 @@ enum DebugMode
     DEBUG_POSITION
 };
 
-void debugInit();
+class Debug {
+    public:
+        Debug(IRRemote& irRemote, Servo& servo);
+    
+        void init();
+        DebugMode getCurrentMode();
 
-DebugMode debugGetCurrentMode();
+    private:
+        DebugMode currentMode = DEBUG_OFF;
+        float lastPosition = 0;
+
+        IRRemote& irRemote;
+        Servo& servo;
+
+        void updateMode();
+        void changeValue(float delta);
+        void increaseValue();
+        void decreaseValue();
+};

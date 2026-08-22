@@ -1,33 +1,45 @@
 #include <Arduino.h>
 #include "debug.h"
-#include "config.h"
-#include "utils.h"
-#include "servo.h"
-#include "irremote.h"
 
-static DebugMode s_currentMode = DEBUG_OFF;
+Debug::Debug(IRRemote& irRemote, Servo& servo): irRemote(irRemote), servo(servo) {
 
-static float s_lastPosition = 0;
+}
 
-void updateMode() {
-    switch (s_currentMode) {
+void Debug::init() {
+    irRemote.onTestButtonPress([this]() {
+        this->updateMode();
+    });
+    irRemote.onNextButtonPress([this]() {
+        this->increaseValue();
+    });
+    irRemote.onPreviousButtonPress([this]() {
+        this->decreaseValue();
+    });
+}
+
+DebugMode Debug::getCurrentMode() {
+    return currentMode;
+}
+
+void Debug::updateMode() {
+    switch (currentMode) {
         case DEBUG_OFF:
-            s_currentMode = DEBUG_MIN;
+            currentMode = DEBUG_MIN;
             Serial.println("[DEBUG] Mode has been updated, new mode is DEBUG_MIN");
             break;
 
         case DEBUG_MIN:
-            s_currentMode = DEBUG_MAX;
+            currentMode = DEBUG_MAX;
             Serial.println("[DEBUG] Mode has been updated, new mode is DEBUG_MAX");
             break;
 
         case DEBUG_MAX:
-            s_currentMode = DEBUG_POSITION;
+            currentMode = DEBUG_POSITION;
             Serial.println("[DEBUG] Mode has been updated, new mode is DEBUG_POSITION");
             break;
 
         case DEBUG_POSITION:
-            s_currentMode = DEBUG_OFF;
+            currentMode = DEBUG_OFF;
             Serial.println("[DEBUG] Mode has been updated, new mode is DEBUG_OFF");
             break;
         
@@ -37,16 +49,16 @@ void updateMode() {
     }
 }
 
-void changeValue(float delta) {
-    switch (s_currentMode) {
+void Debug::changeValue(float delta) {
+    switch (currentMode) {
         case DEBUG_MIN:
-            servoSetMinLimit(servoGetMinLimit() + delta);
+            servo.setMinLimit(servo.getMinLimit() + delta);
             break;
         case DEBUG_MAX:
-            servoSetMaxLimit(servoGetMaxLimit() + delta);
+            servo.setMaxLimit(servo.getMaxLimit() + delta);
             break;
         case DEBUG_POSITION:
-            servoSetPosition(servoGetPosition() + delta);
+            servo.setPosition(servo.getPosition() + delta);
             break;
         default:
             Serial.println("[DEBUG] No value change applied for current debug mode");
@@ -54,20 +66,10 @@ void changeValue(float delta) {
     }
 }
 
-void increaseValue() {
+void Debug::increaseValue() {
     changeValue(0.01);
 }
 
-void decreaseValue() {
+void Debug::decreaseValue() {
     changeValue(-0.01);
-}
-
-void debugInit() {
-    irremoteOnTestButtonPress(updateMode);
-    irremoteOnNextButtonPress(increaseValue);
-    irremoteOnPreviousButtonPress(decreaseValue);
-}
-
-DebugMode debugGetCurrentMode() {
-    return s_currentMode;
 }

@@ -1,60 +1,55 @@
 #include <Arduino.h>
 #include "audio.h"
 #include "config.h"
-#include "irremote.h"
 #include "utils.h"
 
-#include "AudioFileSourceFS.h"
-#include "AudioGeneratorWAV.h"
-#include "AudioOutputI2S.h"
+Audio::Audio(int bckPin, int wsPin, int dataPin, IRRemote& irRemote): bckPin(bckPin), wsPin(wsPin), dataPin(dataPin), irRemote(irRemote) {
 
-#include <SD_MMC.h>
-
-constexpr float VOLUME_STEP = 0.1;
-static float s_volume = 0.1;
-
-static AudioGeneratorWAV *wav;
-static AudioOutputI2S *out;
-
-static void changeVolume(float newValue) {
-    Serial.printf("[Audio] Command to change volume received, requested value is %f\n", newValue);
-    s_volume = clampf(newValue, 0.0, 1.0);
-    out->SetGain(s_volume);
-    Serial.printf("[Audio] Volume set, new value is %f\n", s_volume);
 }
 
-static void increaseVolume() {
-    changeVolume(s_volume + VOLUME_STEP);
-}
-
-static void decreaseVolume() {
-    changeVolume(s_volume - VOLUME_STEP);
-}
-
-void audioInit() {
+void Audio::init() {
     SD_MMC.setPins(SD_CLK, SD_CMD, SD_D0);
     SD_MMC.begin("/sdcard", true);
 
     out = new AudioOutputI2S();
-    out->SetPinout(AUDIO_BCK_PIN, AUDIO_WS_PIN, AUDIO_DATA_PIN);
+    out->SetPinout(bckPin, wsPin, dataPin);
     out->SetGain(0.1);
     out->SetOutputModeMono(true);
 
     wav = new AudioGeneratorWAV();
 
-    irremoteOnPlusButtonPress(increaseVolume);
-    irremoteOnMinusButtonPress(decreaseVolume);
+    irRemote.onPlusButtonPress([this]() {
+        this->increaseVolume();
+    });
+    irRemote.onMinusButtonPress([this]() {
+        this->decreaseVolume();
+    });
 }
 
-void audioPlay(const char *filename) {
+void Audio::play(const char *filename) {
     AudioFileSourceFS *file = new AudioFileSourceFS(SD_MMC, filename);
     wav->begin(file, out);
 }
 
-void audioUpdate() {
+void Audio::update() {
     if (wav->isRunning()) {
         if (!wav->loop()) {
             wav->stop();
         }
     }
+}
+
+void Audio::changeVolume(float newValue) {
+    Serial.printf("[Audio] Command to change volume received, requested value is %f\n", newValue);
+    volume = clampf(newValue, 0.0, 1.0);
+    out->SetGain(volume);
+    Serial.printf("[Audio] Volume set, new value is %f\n", volume);
+}
+
+void Audio::increaseVolume() {
+    changeVolume(volume + VOLUME_STEP);
+}
+
+void Audio::decreaseVolume() {
+    changeVolume(volume - VOLUME_STEP);
 }

@@ -1,10 +1,5 @@
 #include <Arduino.h>
 #include "irremote.h"
-#include "config.h"
-#include <IRrecv.h>
-
-IRrecv irrecv(IRREMOTE_PIN);
-decode_results results;
 
 static uint64_t s_lastButton;
 
@@ -18,53 +13,14 @@ constexpr uint64_t PREVIOUS_BUTTON = 0x00FFE01FULL;
 
 constexpr uint64_t BUTTON_HOLD = 0xFFFFFFFFFFFFFFFFULL;
 
-static std::function<void()> s_testButtonPressHandler;
-static std::function<void()> s_plusButtonPressHandler;
-static std::function<void()> s_minusButtonPressHandler;
-static std::function<void()> s_playButtonPressHandler;
-static std::function<void()> s_nextButtonPressHandler;
-static std::function<void()> s_previousButtonPressHandler;
+IRRemote::IRRemote(int irRemotePin): irrecv(irRemotePin) {
+}
 
-void irremoteInit() {
+void IRRemote::init() {
     irrecv.enableIRIn();
 }
 
-static void processSignal(uint64_t signal) {
-    if (signal == BUTTON_HOLD) {
-        signal = s_lastButton;
-    }
-    
-    switch (signal) {
-        case TEST_BUTTON:
-            s_testButtonPressHandler();
-            break;
-        
-        case PLUS_BUTTON:
-            s_plusButtonPressHandler();
-            break;
-        
-        case MINUS_BUTTON:
-            s_minusButtonPressHandler();
-            break;
-
-        case PLAY_BUTTON:
-            s_playButtonPressHandler();
-            break;
-
-        case NEXT_BUTTON:
-            s_nextButtonPressHandler();
-            break;
-
-        case PREVIOUS_BUTTON:
-            s_previousButtonPressHandler();
-            break;
-
-        default:
-            break;
-    }
-}
-
-void irremoteUpdate() {
+void IRRemote::update() {
     if (irrecv.decode(&results)) {
         uint64_t signal = results.value;
 
@@ -79,26 +35,61 @@ void irremoteUpdate() {
     }
 }
 
-void irremoteOnTestButtonPress(std::function<void()> handler) {
-    s_testButtonPressHandler = handler;
+void IRRemote::processSignal(uint64_t signal) {
+    if (signal == BUTTON_HOLD) {
+        signal = s_lastButton;
+    }
+    
+    switch (signal) {
+        case TEST_BUTTON:
+            testButtonPressHandler();
+            break;
+        
+        case PLUS_BUTTON:
+            plusButtonPressHandler();
+            break;
+        
+        case MINUS_BUTTON:
+            minusButtonPressHandler();
+            break;
+
+        case PLAY_BUTTON:
+            playButtonPressHandler();
+            break;
+
+        case NEXT_BUTTON:
+            nextButtonPressHandler();
+            break;
+
+        case PREVIOUS_BUTTON:
+            previousButtonPressHandler();
+            break;
+
+        default:
+            break;
+    }
 }
 
-void irremoteOnPlusButtonPress(std::function<void()> handler) {
-    s_plusButtonPressHandler = handler;
+void IRRemote::onTestButtonPress(std::function<void()> handler) {
+    testButtonPressHandler = handler;
 }
 
-void irremoteOnMinusButtonPress(std::function<void()> handler) {
-    s_minusButtonPressHandler = handler;
+void IRRemote::onPlusButtonPress(std::function<void()> handler) {
+    plusButtonPressHandler = handler;
 }
 
-void irremoteOnPlayButtonPress(std::function<void()> handler) {
-    s_playButtonPressHandler = handler;
+void IRRemote::onMinusButtonPress(std::function<void()> handler) {
+    minusButtonPressHandler = handler;
 }
 
-void irremoteOnNextButtonPress(std::function<void()> handler) {
-    s_nextButtonPressHandler = handler;
+void IRRemote::onPlayButtonPress(std::function<void()> handler) {
+    playButtonPressHandler = handler;
 }
 
-void irremoteOnPreviousButtonPress(std::function<void()> handler) {
-    s_previousButtonPressHandler = handler;
+void IRRemote::onNextButtonPress(std::function<void()> handler) {
+    nextButtonPressHandler = handler;
+}
+
+void IRRemote::onPreviousButtonPress(std::function<void()> handler) {
+    previousButtonPressHandler = handler;
 }

@@ -1,5 +1,18 @@
 #pragma once
 
-void yokaiInit();
+#include "animation.h"
+#include "audio.h"
+#include "irremote.h"
 
-void yokaiScare();
+class Yokai {
+    public:
+        Yokai(Animation& animation, Audio& audio, IRRemote& irRemote);
+
+        void init();
+        void scare();
+
+    private:
+        Animation& animation;
+        Audio& audio;
+        IRRemote& irRemote;
+};

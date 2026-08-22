@@ -1,14 +1,33 @@
 #pragma once
 
 #include <functional>
+#include <IRrecv.h>
+#include "config.h"
 
-void irremoteInit();
+class IRRemote {
+    public:
+        IRRemote(int irRemotePin);
+        
+        void init();
+        void update();
 
-void irremoteUpdate();
+        void onTestButtonPress(std::function<void()> handler);
+        void onPlusButtonPress(std::function<void()> handler);
+        void onMinusButtonPress(std::function<void()> handler);
+        void onPlayButtonPress(std::function<void()> handler);
+        void onNextButtonPress(std::function<void()> handler);
+        void onPreviousButtonPress(std::function<void()> handler);
 
-void irremoteOnTestButtonPress(std::function<void()> handler);
-void irremoteOnPlusButtonPress(std::function<void()> handler);
-void irremoteOnMinusButtonPress(std::function<void()> handler);
-void irremoteOnPlayButtonPress(std::function<void()> handler);
-void irremoteOnNextButtonPress(std::function<void()> handler);
-void irremoteOnPreviousButtonPress(std::function<void()> handler);
+    private:
+        std::function<void()> testButtonPressHandler;
+        std::function<void()> plusButtonPressHandler;
+        std::function<void()> minusButtonPressHandler;
+        std::function<void()> playButtonPressHandler;
+        std::function<void()> nextButtonPressHandler;
+        std::function<void()> previousButtonPressHandler;
+
+        void processSignal(uint64_t signal);
+
+        IRrecv irrecv;
+        decode_results results;
+};

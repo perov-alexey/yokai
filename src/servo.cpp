@@ -1,52 +1,17 @@
 #include <Arduino.h>
-#include <Preferences.h>
 #include "servo.h"
 #include "config.h"
 #include "utils.h"
 
-Preferences preferences;
+Servo::Servo(int pin): pin(pin) {
 
-static float s_minAbsolutePosition = 0.0;
-static float s_maxAbsolutePosition = 1.0;
-static float s_position = 0.0;
-
-void servoSetPosition(float position) {
-    Serial.printf("[SERVO] Command to change position received: %.2f\n", position);
-    
-    position = clampf(position, 0.0, 1.0);
-    s_position = position;
-    float absolutePosition = mapf(position, 0.0, 1.0, s_minAbsolutePosition, s_maxAbsolutePosition);
-    int targetPulseWidth = mapf(absolutePosition, 0.0, 1.0, SERVO_MIN_PULSE_WIDTH, SERVO_MAX_PULSE_WIDTH); 
-    ledcWrite(SERVO_PIN, targetPulseWidth);
-
-    Serial.printf("[SERVO] Actual position set to: %.2f\n", position);
 }
 
-void servoSetMinLimit(float minAbsolutePosition) {
-    s_minAbsolutePosition = clampf(minAbsolutePosition, 0.0, 1.0);
-    
-    preferences.begin("servo", false);
-    preferences.putFloat("servoMinLimit", s_minAbsolutePosition);
-    preferences.end();
-    
-    servoSetPosition(s_position);
-}
-
-void servoSetMaxLimit(float maxAbsolutePosition) {
-    s_maxAbsolutePosition = clampf(maxAbsolutePosition, s_minAbsolutePosition, 1.0);
-    
-    preferences.begin("servo", false);
-    preferences.putFloat("servoMaxLimit", s_maxAbsolutePosition);
-    preferences.end();
-    
-    servoSetPosition(s_position);
-}
-
-void servoInit() {
-    bool success = ledcAttachChannel(SERVO_PIN, SERVO_PWM_FREQUENCY, SERVO_PWM_RESOLUTION, SERVO_PWM_CHANNEL);
+void Servo::init() {
+    bool success = ledcAttachChannel(pin, SERVO_PWM_FREQUENCY, SERVO_PWM_RESOLUTION, SERVO_PWM_CHANNEL);
     
     if (!success) {
-        Serial.println("Failed to configure servo PWM");
+        Serial.println("[SERVO] Failed to configure servo PWM");
     }
 
     preferences.begin("servo", true);
@@ -54,20 +19,52 @@ void servoInit() {
     float servoInitialMaxLimit = preferences.getFloat("servoMaxLimit", 1.0);
     preferences.end();
 
-    servoSetMinLimit(servoInitialMinLimit);
-    servoSetMaxLimit(servoInitialMaxLimit);
+    setMinLimit(servoInitialMinLimit);
+    setMaxLimit(servoInitialMaxLimit);
 
-    servoSetPosition(0.0);
+    setPosition(0.0);
 }
 
-float servoGetMinLimit() {
-    return s_minAbsolutePosition;
+void Servo::setMinLimit(float newMinAbsolutePosition) {
+    minAbsolutePosition = clampf(newMinAbsolutePosition, 0.0, 1.0);
+    
+    preferences.begin("servo", false);
+    preferences.putFloat("servoMinLimit", minAbsolutePosition);
+    preferences.end();
+    
+    setPosition(position);
 }
 
-float servoGetMaxLimit() {
-    return s_maxAbsolutePosition;
+void Servo::setMaxLimit(float newMaxAbsolutePosition) {
+    maxAbsolutePosition = clampf(newMaxAbsolutePosition, minAbsolutePosition, 1.0);
+    
+    preferences.begin("servo", false);
+    preferences.putFloat("servoMaxLimit", maxAbsolutePosition);
+    preferences.end();
+    
+    setPosition(position);
 }
 
-float servoGetPosition() {
-    return s_position;
+void Servo::setPosition(float newPosition) {
+    Serial.printf("[SERVO] Command to change position received: %.2f\n", newPosition);
+    
+    position = clampf(newPosition, 0.0, 1.0);
+
+    float absolutePosition = mapf(position, 0.0, 1.0, minAbsolutePosition, maxAbsolutePosition);
+    int targetPulseWidth = mapf(absolutePosition, 0.0, 1.0, SERVO_MIN_PULSE_WIDTH, SERVO_MAX_PULSE_WIDTH); 
+    ledcWrite(pin, targetPulseWidth);
+
+    Serial.printf("[SERVO] Actual position set to: %.2f\n", position);
+}
+
+float Servo::getMinLimit() {
+    return minAbsolutePosition;
+}
+
+float Servo::getMaxLimit() {
+    return maxAbsolutePosition;
+}
+
+float Servo::getPosition() {
+    return position;
 }

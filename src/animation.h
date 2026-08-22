@@ -1,5 +1,7 @@
 #pragma once
 
+#include "servo.h" 
+
 struct Keyframe {
     float position;
     long durationMs;
@@ -26,8 +28,23 @@ const Keyframe waveAnimation[] = {
     {0.0f, 200},
 };
 
-void animationInit();
+class Animation {
+    public:
+        Animation(Servo& servo);
+    
+        void playWave();
+        void update();
 
-void animationPlayWave();
+    private:
+        bool playing = false;
+        
+        Servo& servo;
 
-void animationUpdate();
+        unsigned long currentFrameNumber = 0;
+        unsigned long lastFrameStartTime = 0;
+        
+        const Keyframe* currentAnimation;
+        unsigned long currentAnimationLength;
+
+        void startAnimation(const Keyframe* animation, unsigned long animationLength);
+};
