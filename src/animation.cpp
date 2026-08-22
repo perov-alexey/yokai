@@ -7,6 +7,10 @@ Animation::Animation(Servo& servo): servo(servo) {
 
 void Animation::playWave() {
     startAnimation(waveAnimation, sizeof(waveAnimation) / sizeof(waveAnimation[0]));
+}
+
+void Animation::playTest() {
+    startAnimation(testAnimation, sizeof(testAnimation) / sizeof(testAnimation[0]));
 } 
 
 void Animation::update() {

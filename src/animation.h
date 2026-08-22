@@ -28,11 +28,36 @@ const Keyframe waveAnimation[] = {
     {0.0f, 200},
 };
 
+const Keyframe testAnimation[] = {
+    {0.0f, 200},
+    {0.1f, 200},
+    {0.2f, 200},
+    {0.3f, 200},
+    {0.4f, 200},
+    {0.5f, 200},
+    {0.6f, 200},
+    {0.7f, 200},
+    {0.8f, 200},
+    {0.9f, 200},
+    {1.0f, 200},
+    {0.9f, 200},
+    {0.8f, 200},
+    {0.7f, 200},
+    {0.6f, 200},
+    {0.5f, 200},
+    {0.4f, 200},
+    {0.3f, 200},
+    {0.2f, 200},
+    {0.1f, 200},
+    {0.0f, 200},
+};
+
 class Animation {
     public:
         Animation(Servo& servo);
     
         void playWave();
+        void playTest();
         void update();
 
     private:

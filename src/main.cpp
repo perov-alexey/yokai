@@ -29,5 +29,6 @@ void loop() {
   irRemote.update();
   animation.update();
   audio.update();
+
   delay(5);
 } 

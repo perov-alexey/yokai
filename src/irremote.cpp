@@ -10,6 +10,7 @@ constexpr uint64_t MINUS_BUTTON = 0x00FF9867ULL;
 constexpr uint64_t PLAY_BUTTON = 0x00FFA857ULL;
 constexpr uint64_t NEXT_BUTTON = 0x00FF906FULL;
 constexpr uint64_t PREVIOUS_BUTTON = 0x00FFE01FULL;
+constexpr uint64_t ONE_BUTTON = 0x00FF30CFULL;
 
 constexpr uint64_t BUTTON_HOLD = 0xFFFFFFFFFFFFFFFFULL;
 
@@ -65,6 +66,10 @@ void IRRemote::processSignal(uint64_t signal) {
             previousButtonPressHandler();
             break;
 
+        case ONE_BUTTON:
+            oneButtonPressHandler();
+            break;
+
         default:
             break;
     }
@@ -92,4 +97,8 @@ void IRRemote::onNextButtonPress(std::function<void()> handler) {
 
 void IRRemote::onPreviousButtonPress(std::function<void()> handler) {
     previousButtonPressHandler = handler;
+}
+
+void IRRemote::onOneButtonPress(std::function<void()> handler) {
+    oneButtonPressHandler = handler;
 }

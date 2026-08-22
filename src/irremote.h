@@ -17,6 +17,7 @@ class IRRemote {
         void onPlayButtonPress(std::function<void()> handler);
         void onNextButtonPress(std::function<void()> handler);
         void onPreviousButtonPress(std::function<void()> handler);
+        void onOneButtonPress(std::function<void()> handler);
 
     private:
         std::function<void()> testButtonPressHandler;
@@ -25,6 +26,7 @@ class IRRemote {
         std::function<void()> playButtonPressHandler;
         std::function<void()> nextButtonPressHandler;
         std::function<void()> previousButtonPressHandler;
+        std::function<void()> oneButtonPressHandler;
 
         void processSignal(uint64_t signal);
 

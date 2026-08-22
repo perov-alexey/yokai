@@ -10,6 +10,7 @@ class Yokai {
 
         void init();
         void scare();
+        void test();
 
     private:
         Animation& animation;
