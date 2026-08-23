@@ -25,6 +25,23 @@ void Servo::init() {
     setPosition(0.0);
 }
 
+void Servo::update() {
+    if (moveTarget >= 0 && moveSpeed >=0) {
+        float currentPosition = getPosition();
+
+        if (abs(moveTarget - currentPosition) < moveSpeed) {
+            // Close enough to target, movement finished
+            moveTarget = -1;
+            moveSpeed = -1;
+        } else if (moveTarget > currentPosition) {
+            setPosition(currentPosition + moveSpeed);
+        } else if (moveTarget < currentPosition) {
+            setPosition(currentPosition - moveSpeed);
+        }
+        
+    }
+}
+
 void Servo::setMinLimit(float newMinAbsolutePosition) {
     minAbsolutePosition = clampf(newMinAbsolutePosition, 0.0, 1.0);
     
@@ -55,6 +72,11 @@ void Servo::setPosition(float newPosition) {
     ledcWrite(pin, targetPulseWidth);
 
     Serial.printf("[SERVO] Actual position set to: %.2f\n", position);
+}
+
+void Servo::moveTo(float target, float speed) {
+    moveTarget = clampf(target, 0, 1);
+    moveSpeed = clampf(speed, 0, 1);
 }
 
 float Servo::getMinLimit() {

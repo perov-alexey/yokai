@@ -5,6 +5,7 @@
 #include "audio.h"
 #include "irremote.h"
 #include "yokai.h"
+#include "serialreader.h"
 
 Servo servo(SERVO_PIN);
 IRRemote irRemote(IRREMOTE_PIN);
@@ -12,6 +13,7 @@ IRRemote irRemote(IRREMOTE_PIN);
 Animation animation(servo);
 Audio audio(AUDIO_BCK_PIN, AUDIO_WS_PIN, AUDIO_DATA_PIN, irRemote);
 Debug debug(irRemote, servo);
+SerialReader serialReader(servo);
 
 Yokai yokai(animation, audio, irRemote);
 
@@ -29,6 +31,8 @@ void loop() {
   irRemote.update();
   animation.update();
   audio.update();
+  serialReader.update();
+  servo.update();
 
   delay(5);
 } 
