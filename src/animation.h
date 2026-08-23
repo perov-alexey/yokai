@@ -34,15 +34,16 @@ class Animation {
         
         Servo& servo;
 
-        unsigned long currentFrameNumber;
-        unsigned long nextAbsoluteKeyframeTime;
-        const Keyframe* previousKeyframe;
+        unsigned long currentKeyframeNumber;
         const Keyframe* currentKeyframe;
+        unsigned long currentKeyframeStartTime;
+        float previousKeyframePosition;
         
         const Keyframe* currentAnimation;
         unsigned long currentAnimationLength;
+        unsigned long currentAnimationStartTime;
 
         void startAnimation(const Keyframe* animation, unsigned long animationLength);
-        float calculateSpeed(float lastPosition, float newPosition, unsigned long duration);
         void playKeyframe();
+        float interpolate(float x, float x1, float y1, float x2, float y2);
 };

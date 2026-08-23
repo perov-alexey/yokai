@@ -21,48 +21,45 @@ void Animation::update() {
 
     unsigned long now = millis();
 
-    if (now >= nextAbsoluteKeyframeTime) {
-        if (currentFrameNumber < currentAnimationLength - 1) {
-            currentFrameNumber++;
-            previousKeyframe = currentKeyframe;
-            currentKeyframe = &currentAnimation[currentFrameNumber];
-            
-            playKeyframe();
+    if (now >= currentAnimationStartTime + currentKeyframe->timeMs) {
+        if (currentKeyframeNumber < currentAnimationLength - 1) {
+            currentKeyframeNumber++;
+            previousKeyframePosition = currentKeyframe->position;
+            currentKeyframe = &currentAnimation[currentKeyframeNumber];
+            currentKeyframeStartTime = now;  
         } else {
             playing = false;
         }
     }
-}
-
-void Animation::startAnimation(const Keyframe* animation, unsigned long animationLength) {
-    playing = true;
-    
-    currentAnimation = animation;
-    currentAnimationLength = animationLength;
-    nextAbsoluteKeyframeTime = millis();
-    
-    currentFrameNumber = 0;
-    currentKeyframe = currentKeyframe = &currentAnimation[currentFrameNumber];
-    previousKeyframe = nullptr;
 
     playKeyframe();
 }
 
-float Animation::calculateSpeed(float lastPosition, float newPosition, unsigned long duration) {
-    float distance = abs(lastPosition - newPosition);
-    unsigned long framesRequired = duration / FRAME_DELAY;
-    float speed = distance / framesRequired;
+void Animation::startAnimation(const Keyframe* animation, unsigned long animationLength) {
+    playing = true;
 
-    Serial.printf("[Animation] Distance - %.2f; Frames required - %i; Speed - %.5f\n", distance, framesRequired, speed);
+    unsigned long now = millis();
+
+    currentAnimation = animation;
+    currentAnimationLength = animationLength;
+    currentAnimationStartTime = now;
     
-    return speed;
+    currentKeyframeNumber = 0;
+    currentKeyframe = &currentAnimation[0];
+    currentKeyframeStartTime = now;  
+    previousKeyframePosition = servo.getPosition();
 }
 
 void Animation::playKeyframe() {
-    unsigned long keyframeGap = currentFrameNumber == 0 ? currentKeyframe->timeMs : currentKeyframe->timeMs - previousKeyframe->timeMs;
-    
-    nextAbsoluteKeyframeTime += keyframeGap;
-    
-    Serial.printf("[Animation] Set new frame: position=%.2f\n", currentKeyframe->position);
-    servo.moveTo(currentKeyframe->position, calculateSpeed(servo.getPosition(), currentKeyframe->position, keyframeGap));
+    unsigned long now = millis();
+
+    unsigned long currentKeyframeEndTime = currentAnimationStartTime + currentKeyframe->timeMs;
+    float currentKeyframePosition = currentKeyframe->position;
+
+    servo.setPosition(interpolate(now, currentKeyframeStartTime, previousKeyframePosition, currentKeyframeEndTime, currentKeyframePosition));  
+}
+
+float Animation::interpolate(float x, float x1, float y1, float x2, float y2)
+{
+    return y1 + (x - x1) * (y2 - y1) / (x2 - x1);
 }
