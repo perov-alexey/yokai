@@ -34,5 +34,5 @@ void loop() {
   serialReader.update();
   servo.update();
 
-  delay(5);
+  delay(FRAME_DELAY);
 } 

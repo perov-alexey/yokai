@@ -3,53 +3,22 @@
 #include "servo.h" 
 
 struct Keyframe {
+    long timeMs;
     float position;
-    long durationMs;
 };
 
 const Keyframe waveAnimation[] = {
-    {1.0f, 200},
-    {0.0f, 200},
-    {1.0f, 200},
-    {0.0f, 200},
-    {1.0f, 200},
-    {0.0f, 200},
-    {1.0f, 200},
-    {1.0f, 200},
-    {0.0f, 200},
-    {1.0f, 200},
-    {0.0f, 200},
-    {1.0f, 200},
-    {0.0f, 200},
-    {1.0f, 200},
-    {1.0f, 200},
-    {0.0f, 200},
-    {1.0f, 200},
-    {0.0f, 200},
+    {1000, 1.0f},
+    {2000, 0.0f},
+    {3000, 1.0f},
+    {4000, 0.0f},
+    {5000, 1.0f},
+    {6000, 0.0f}
 };
 
 const Keyframe testAnimation[] = {
-    {0.0f, 200},
-    {0.1f, 200},
-    {0.2f, 200},
-    {0.3f, 200},
-    {0.4f, 200},
-    {0.5f, 200},
-    {0.6f, 200},
-    {0.7f, 200},
-    {0.8f, 200},
-    {0.9f, 200},
-    {1.0f, 200},
-    {0.9f, 200},
-    {0.8f, 200},
-    {0.7f, 200},
-    {0.6f, 200},
-    {0.5f, 200},
-    {0.4f, 200},
-    {0.3f, 200},
-    {0.2f, 200},
-    {0.1f, 200},
-    {0.0f, 200},
+    {1000, 1.0f},
+    {2000, 0.0f}
 };
 
 class Animation {
@@ -65,11 +34,15 @@ class Animation {
         
         Servo& servo;
 
-        unsigned long currentFrameNumber = 0;
-        unsigned long lastFrameStartTime = 0;
+        unsigned long currentFrameNumber;
+        unsigned long nextAbsoluteKeyframeTime;
+        const Keyframe* previousKeyframe;
+        const Keyframe* currentKeyframe;
         
         const Keyframe* currentAnimation;
         unsigned long currentAnimationLength;
 
         void startAnimation(const Keyframe* animation, unsigned long animationLength);
+        float calculateSpeed(float lastPosition, float newPosition, unsigned long duration);
+        void playKeyframe();
 };

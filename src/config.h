@@ -1,5 +1,7 @@
 #pragma once
 
+constexpr int FRAME_DELAY = 5;
+
 // ---------------- GPIO ----------------
 constexpr int SERVO_PIN = 19;
 constexpr int AUDIO_WS_PIN  = 12;

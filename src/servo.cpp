@@ -62,21 +62,19 @@ void Servo::setMaxLimit(float newMaxAbsolutePosition) {
     setPosition(position);
 }
 
-void Servo::setPosition(float newPosition) {
-    Serial.printf("[SERVO] Command to change position received: %.2f\n", newPosition);
-    
+void Servo::setPosition(float newPosition) {    
     position = clampf(newPosition, 0.0, 1.0);
 
     float absolutePosition = mapf(position, 0.0, 1.0, minAbsolutePosition, maxAbsolutePosition);
     int targetPulseWidth = mapf(absolutePosition, 0.0, 1.0, SERVO_MIN_PULSE_WIDTH, SERVO_MAX_PULSE_WIDTH); 
     ledcWrite(pin, targetPulseWidth);
-
-    Serial.printf("[SERVO] Actual position set to: %.2f\n", position);
 }
 
 void Servo::moveTo(float target, float speed) {
     moveTarget = clampf(target, 0, 1);
     moveSpeed = clampf(speed, 0, 1);
+
+    Serial.printf("[SERVO] Command to move received, position - %.2f, speed - %.5f\n", moveTarget, moveSpeed);
 }
 
 float Servo::getMinLimit() {
