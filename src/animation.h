@@ -8,12 +8,12 @@ struct Keyframe {
 };
 
 const Keyframe waveAnimation[] = {
-    {1000, 1.0f},
+    {500, 1.0f},
+    {1000, 0.0f},
+    {1500, 1.0f},
     {2000, 0.0f},
-    {3000, 1.0f},
-    {4000, 0.0f},
-    {5000, 1.0f},
-    {6000, 0.0f}
+    {2500, 1.0f},
+    {3000, 0.0f}
 };
 
 const Keyframe testAnimation[] = {
