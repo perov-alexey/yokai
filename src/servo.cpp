@@ -3,18 +3,18 @@
 #include "config.h"
 #include "utils.h"
 
-Servo::Servo(int pin): pin(pin) {
+Servo::Servo(char* name, uint8_t pin, uint8_t pwmChannel): name(name), pin(pin), pwmChannel(pwmChannel) {
 
 }
 
 void Servo::init() {
-    bool success = ledcAttachChannel(pin, SERVO_PWM_FREQUENCY, SERVO_PWM_RESOLUTION, SERVO_PWM_CHANNEL);
+    bool success = ledcAttachChannel(pin, SERVO_PWM_FREQUENCY, SERVO_PWM_RESOLUTION, pwmChannel);
     
     if (!success) {
         Serial.println("[SERVO] Failed to configure servo PWM");
     }
 
-    preferences.begin("servo", true);
+    preferences.begin(name, true);
     float servoInitialMinLimit = preferences.getFloat("servoMinLimit", 0.0);
     float servoInitialMaxLimit = preferences.getFloat("servoMaxLimit", 1.0);
     preferences.end();
@@ -45,7 +45,7 @@ void Servo::update() {
 void Servo::setMinLimit(float newMinAbsolutePosition) {
     minAbsolutePosition = clampf(newMinAbsolutePosition, 0.0, 1.0);
     
-    preferences.begin("servo", false);
+    preferences.begin(name, false);
     preferences.putFloat("servoMinLimit", minAbsolutePosition);
     preferences.end();
     
@@ -55,7 +55,7 @@ void Servo::setMinLimit(float newMinAbsolutePosition) {
 void Servo::setMaxLimit(float newMaxAbsolutePosition) {
     maxAbsolutePosition = clampf(newMaxAbsolutePosition, minAbsolutePosition, 1.0);
     
-    preferences.begin("servo", false);
+    preferences.begin(name, false);
     preferences.putFloat("servoMaxLimit", maxAbsolutePosition);
     preferences.end();
     

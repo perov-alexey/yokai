@@ -7,20 +7,22 @@
 #include "yokai.h"
 #include "serialreader.h"
 
-Servo servo(SERVO_PIN);
+Servo mainServo("mainServo", MAIN_SERVO_PIN, SERVO_MAIN_PWM_CHANNEL);
+Servo eyesServo("eyesServo", EYES_SERVO_PIN, SERVO_EYES_PWM_CHANNEL);
 IRRemote irRemote(IRREMOTE_PIN);
 
-Animation animation(servo);
+Animation animation(mainServo);
 Audio audio(AUDIO_BCK_PIN, AUDIO_WS_PIN, AUDIO_DATA_PIN, irRemote);
-Debug debug(irRemote, servo);
-SerialReader serialReader(servo);
+Debug debug(irRemote, mainServo, eyesServo);
+SerialReader serialReader(eyesServo);
 
 Yokai yokai(animation, audio, irRemote);
 
 void setup() {
   Serial.begin(115200);  
   
-  servo.init();
+  mainServo.init();
+  eyesServo.init();
   irRemote.init();
   audio.init();
   debug.init();
@@ -32,7 +34,8 @@ void loop() {
   animation.update();
   audio.update();
   serialReader.update();
-  servo.update();
+  mainServo.update();
+  eyesServo.update();
 
   delay(FRAME_DELAY);
 } 

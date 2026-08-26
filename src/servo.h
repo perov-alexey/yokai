@@ -4,7 +4,7 @@
 
 class Servo {
     public:
-        Servo(int pin);
+        Servo(char* name, uint8_t pin, uint8_t pwmChannel);
     
         void init();
         void update();
@@ -22,7 +22,9 @@ class Servo {
     private:
         Preferences preferences;
 
-        const int pin;
+        const uint8_t pin;
+        const uint8_t pwmChannel;
+        const char* name;
 
         float minAbsolutePosition = 0.0;
         float maxAbsolutePosition = 1.0;

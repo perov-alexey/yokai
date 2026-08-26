@@ -18,7 +18,8 @@ const Keyframe waveAnimation[] = {
 
 const Keyframe testAnimation[] = {
     {1000, 1.0f},
-    {2000, 0.0f}
+    {2000, 1.0f},
+    {3000, 0.0f}
 };
 
 class Animation {
