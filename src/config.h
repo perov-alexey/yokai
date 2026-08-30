@@ -5,6 +5,7 @@ constexpr int FRAME_DELAY = 5;
 // ---------------- GPIO ----------------
 constexpr int MAIN_SERVO_PIN = 19;
 constexpr int EYES_SERVO_PIN = 20;
+constexpr int EYES_LED_PIN = 3;
 constexpr int AUDIO_WS_PIN  = 12;
 constexpr int AUDIO_DATA_PIN = 13;
 constexpr int AUDIO_BCK_PIN = 14;
