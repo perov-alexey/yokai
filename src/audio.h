@@ -6,6 +6,7 @@
 #include "AudioGeneratorWAV.h"
 #include "AudioOutputI2S.h"
 #include <SD_MMC.h>
+#include <Preferences.h>
 
 class Audio {
     public:
@@ -16,6 +17,8 @@ class Audio {
         void update();
 
     private:
+        Preferences preferences;
+    
         static constexpr float VOLUME_STEP = 0.1;
     
         AudioGeneratorWAV *wav;
